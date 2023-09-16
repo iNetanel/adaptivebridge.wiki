@@ -10,8 +10,6 @@ Feature importance quantifies the contribution of each feature to a machine lear
 
 The magnitude of the weight represents the strength of a feature's influence on the model's predictions. Higher absolute weight values indicate a stronger impact. For example, if feature X has a weight of 2, while feature Y has a weight of 0.5, feature X is considered more influential because it has a greater effect.
 
-The feature's importance can be accessed by the instance variable `instance**.feature_importance**`
-
 ### Direction of the Weight (w)
 
 The direction of the weight (positive or negative) signifies the influence's direction. A positive weight suggests that increasing the feature's value leads to an increase in the model's prediction, while a negative weight implies the opposite. Understanding the sign of the weight is crucial for interpreting the direction of impact. When assessing pure importance, consider the absolute value of the weight.
@@ -25,3 +23,4 @@ The impact of a feature reflects its actual contribution to predictions. This im
 2. **Portion of Prediction Value:** The contribution of a feature to the prediction can be calculated by multiplying its weight (w) by the feature's value. For instance, if w = 0.5 and x = 100, the feature contributes 50 to the prediction. If the prediction (y) is 500, this feature has a 10% impact on the final prediction.
 
 By using magnitude (w), and impact only, we are calculating the feature's importance and effectiveness.
+The feature's importance can be accessed by the instance variable `OBJ.feature_importance`
