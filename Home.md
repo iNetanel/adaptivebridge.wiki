@@ -1,6 +1,139 @@
 # Welcome to the FeatureBridge Documentation!
 ---
 
+# Overview
+
+**FeatureBridge** is a Python library designed to facilitate feature selection and modelling for machine learning tasks. It provides a framework for selecting and managing features, aiming to improve the accuracy and interpretability of machine learning models.
+
+![FeatureBridge Logo](https://camo.githubusercontent.com/336502adb3506d230c163ec7357e017a43c7bf12d44e2eb179d54d1f05240b95/687474703a2f2f696e6574616e656c2e636f6d2f77702d636f6e74656e742f75706c6f6164732f466561747572654272696467652d6c6f676f2d736d616c6c2e6a7067)
+
+- **Project Name:** FeatureBridge
+- **Author:** Netanel Eliav
+- **Author Email:** inetanel@me.com
+- **License:** MIT License
+- **Version:** Please refer to the repository for the latest version and updates.
+
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Installation](#installation)
+3. [Usage](#usage)
+   - [Initialization](#initialization)
+   - [Fitting the Model](#fitting-the-model)
+   - [Making Predictions](#making-predictions)
+   - [Feature Importance](#feature-importance)
+   - [Feature Selection](#feature-selection)
+4. [Customization](#customization)
+5. [Examples](#examples)
+6. [Contributing](#contributing)
+7. [License](#license)
+8. [Acknowledgments](#acknowledgments)
+
+## Introduction
+
+In the field of machine learning, feature selection is a critical step in building accurate and efficient models. FeatureBridge simplifies this process by offering a comprehensive toolkit for feature selection, feature importance evaluation, and model building. It helps users identify essential features, manage deviations in data distribution, and create predictive models while maintaining transparency and control over the feature selection process.
+
+## Installation
+
+You can install FeatureBridge via pip:
+
+```bash
+pip install featurebridge
+```
+## Initialization
+
+### Model Initialization
+
+To get started, you will need to make sure you initialize FeatureBridge's dependencies.
+```python
+# use sklearn supported models, for example, the linear regression model.
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+```
+At this moment, FeatureBridge intends to work with sklearn linear models (`sklearn.linear_model`) and it supports the next algorithms:
+
+- `SGDRegressor` Please note that using FeatureBridge with SGDR will create a significant performance impact in a matter of training time.
+- `LinearRegression`
+- `Ridge`
+- `Lasso`
+- `LassoCV`
+- `ElasticNet`
+- `BayesianRidge`
+
+_If a custom model needs to be in use, please make sure it will be a linear regression type of model and the sklearn interface will be implemented (exp: `.fit`, `._conf`, `.predict`)
+
+### Initialize FeatureBridge
+
+To get started with FeatureBridge, you need to import the FeatureBridge class from featurebridge lib:
+```python
+# Import FeatureBridge class from featurebridge lib.
+from featurebridge import FeatureBridge
+```
+
+Then you need to initialize the `FeatureBridge` class by providing the following parameters:
+
+- `model`: The machine learning model (e.g., LinearRegression) to be used for modelling.
+- `correlation_threshold`: The correlation threshold for feature selection based on correlation.
+- `min_accuracy`: The minimum accuracy required for feature selection.
+- `default_accuracy_selection`: The default accuracy threshold for feature selection.
+- `importance_threshold`: The threshold for feature importance.
+- `accuracy_logic`: Custom accuracy calculation logic (optional).
+
+```
+feature_bridge = FeatureBridge(
+    model=model,
+    correlation_threshold=0.3,
+    min_accuracy=0.5,
+    default_accuracy_selection=0.95,
+    importance_threshold=0.1,
+    accuracy_logic=None
+)
+```
+
+## Fitting FeatureBridge Adaptive Model
+
+After initialization, you can fit the adaptive model to your data using the fit method. Provide the feature data frame (`x_df`) and the target variable data (`y_df`) as parameters.
+```python
+# Fit the model
+feature_bridge.fit(x_df, y_df)
+```
+
+## Making Predictions
+
+Once the model is fitted, you can make predictions using the `.predict` method. Provide the feature data frame for prediction (`x_df`) as a parameter.
+```python
+# Make predictions
+predictions = feature_bridge.predict(x_df)
+```
+
+# Methods
+
+## Feature Importance
+
+`class class FeatureBridge.feature_importance_score(*)`
+
+Output Example:
+```
+Feature: crim (0), Score: 0.39030
+Feature: zn (1), Score: 0.52751
+Feature: indus (2), Score: 0.22896
+Feature: chas (3), Score: 0.18584
+Feature: nox (4), Score: 9.85505
+Feature: rm (5), Score: 23.94361
+Feature: age (6), Score: 0.04747
+Feature: dis (7), Score: 5.59984
+Feature: rad (8), Score: 2.92259
+Feature: tax (9), Score: 5.03544
+Feature: ptratio (10), Score: 17.58346
+Feature: b (11), Score: 3.32124
+Feature: lstat (12), Score: 6.63980
+```
+
+The above example shows the feature's importance **not in** percentage but by absolute value.
+Feature rm (5) is providing an absolute value of 23.62 to the prediction y
+
+
 # Techniques and Algorithms
 
 ## Feature Importance
@@ -27,35 +160,3 @@ The impact of a feature reflects its actual contribution to predictions. This im
 
 By using magnitude (w), and impact only, we are calculating the feature's importance and effectiveness.
 The feature's importance can be accessed by the instance variable `FeatureBridge.feature_importance_score()`
-
-# Methods
-
-## Feature Importance
-
-_`class class FeatureBridge.feature_importance_score(*)`_
-
-Parameters:
-None
-
-Attributes:
-None
-
-Output Example:
-```
-Feature: crim (0), Score: 0.39030
-Feature: zn (1), Score: 0.52751
-Feature: indus (2), Score: 0.22896
-Feature: chas (3), Score: 0.18584
-Feature: nox (4), Score: 9.85505
-Feature: rm (5), Score: 23.94361
-Feature: age (6), Score: 0.04747
-Feature: dis (7), Score: 5.59984
-Feature: rad (8), Score: 2.92259
-Feature: tax (9), Score: 5.03544
-Feature: ptratio (10), Score: 17.58346
-Feature: b (11), Score: 3.32124
-Feature: lstat (12), Score: 6.63980
-```
-
-The above example shows the feature's importance **not in** percentage but by absolute value.
-Feature rm (5) is providing an absolute value of 23.62 to the prediction y
