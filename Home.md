@@ -17,8 +17,8 @@
 
 1. [Introduction](#introduction)
 2. [Installation](#installation)
-3. [Usage](#usage)
-   - [Initialization](#initialization)
+3. [Initialization](#initialization)
+4. [Methods](#methods)
    - [Fitting the Model](#fitting-the-model)
    - [Making Predictions](#making-predictions)
    - [Feature Importance](#feature-importance)
@@ -91,6 +91,8 @@ feature_bridge = FeatureBridge(
 )
 ```
 
+# Methods
+
 ## Fitting FeatureBridge Adaptive Model
 
 After initialization, you can fit the adaptive model to your data using the fit method. Provide the feature data frame (`x_df`) and the target variable data (`y_df`) as parameters.
@@ -107,11 +109,11 @@ Once the model is fitted, you can make predictions using the `.predict` method. 
 predictions = feature_bridge.predict(x_df)
 ```
 
-# Methods
-
 ## Feature Importance
-
-`class class FeatureBridge.feature_importance_score(*)`
+Feature importance can be assessed using the `feature_importance_score` method, which summarizes the feature importance scores.
+```python
+feature_bridge.feature_importance_score()
+```
 
 Output Example:
 ```
@@ -130,8 +132,47 @@ Feature: b (11), Score: 3.32124
 Feature: lstat (12), Score: 6.63980
 ```
 
-The above example shows the feature's importance **not in** percentage but by absolute value.
-Feature rm (5) is providing an absolute value of 23.62 to the prediction y
+The above example shows the feature's importance **not in** percentage but by absolute value,
+in our example, Feature rm (5) is providing an absolute value of 23.62 to the prediction target.
+
+## Feature Sequence Dependencies
+Feature Sequence Selection is a crucial aspect of FeatureBridge. It automatically identifies mandatory features, and methods to handle deviations in data distribution, and creates predictive models for features. The process involves the following steps:
+
+- Identifying mandatory and deviation features.
+- Performing feature sequence based on dependencies.
+
+Feature Sequence Dependencies can be displayed by the `feature_sequence` method that will print the features sequence, dependencies, and their handling methods.
+
+```python
+feature_bridge.feature_sequence()
+```
+
+Output Example:
+```
+Feature Sequence Dependencies:
+Mandatory: (Must be provided by the user)
+ - Feature crim
+ - Feature zn
+
+Data Distribution Method: (data distribution method will be used and not prediction)
+ - Feature chas, 0
+
+Prediction by Adaptive Model: (will be predicted by adaptive model)
+ - Feature rm, Dependencies: ['zn']
+ - Feature ptratio, Dependencies: ['crim', 'zn', 'rm']
+ - Feature nox, Dependencies: ['crim', 'zn', 'rm']
+ - Feature b, Dependencies: ['crim', 'nox']
+ - Feature tax, Dependencies: ['crim', 'zn', 'nox', 'ptratio', 'b']
+ - Feature age, Dependencies: ['crim', 'zn', 'nox', 'tax', 'b']
+ - Feature dis, Dependencies: ['crim', 'zn', 'nox', 'age', 'tax', 'b']
+ - Feature indus, Dependencies: ['crim', 'zn', 'nox', 'rm', 'dis', 'tax', 'b']
+ - Feature lstat, Dependencies: ['crim', 'zn', 'industry', 'rm', 'age', 'tax', 'b']
+ - Feature rad, Dependencies: ['crim', 'zn', 'industry', 'nox', 'age', 'tax', 'ptratio', 'b']
+```
+
+The above example shows the features `crim` and `zn` are mandatory, this means they will have to be provided to be able to predict the target.
+The example also shows that the feature `chas ` will be completed and predicted using one of the data distribution methods, this means the feature will be given a value (when missing) based on the data distribution, in the example case, it getting '0' because this feature is bool and the mean is below 0.5.
+The above example shows the rest of the features and their dependency structure and sequence, in general, it shows how each feature is dependent on other features. the list is short by the sequence. you can see that feature `rm` will be used for feature `zn` for the adaptive model and to be predicted. Feature `ptratio` will use more features, including `rm`, that is why it will be the second feature that will be predicted in case both features `rm` and `ptratio' are missing.
 
 
 # Techniques and Algorithms
