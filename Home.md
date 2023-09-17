@@ -178,6 +178,7 @@ Although it's part of the prediction process method, you can choose only to pred
 ```python
 # Complete data frame (dataset)
 complete_x_df = feature_bridge.df_bridge(x_df)
+```
 
 ## Feature Importance
 Feature importance can be assessed using the `feature_importance_score` method, which summarizes the feature importance scores.
