@@ -18,16 +18,17 @@
 1. [Introduction](#introduction)
 2. [Installation](#installation)
 3. [Initialization](#initialization)
-4. [Methods](#methods)
+4. [Parameters](#parameters)
+5. [Methods](#methods)
    - [Fitting the Model](#fitting-the-model)
    - [Making Predictions](#making-predictions)
    - [Feature Importance](#feature-importance)
    - [Feature Selection](#feature-selection)
-4. [Customization](#customization)
-5. [Examples](#examples)
-6. [Contributing](#contributing)
-7. [License](#license)
-8. [Acknowledgments](#acknowledgments)
+6. [Customization](#customization)
+7. [Examples](#examples)
+8. [Contributing](#contributing)
+9. [License](#license)
+10. [Acknowledgments](#acknowledgments)
 
 ## Introduction
 
