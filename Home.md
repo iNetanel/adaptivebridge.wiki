@@ -91,6 +91,12 @@ feature_bridge = FeatureBridge(
 )
 ```
 
+## Parameters
+
+### `model`
+the model parameter is according to what was previously mentioned: [Initialization](#initialization)
+
+
 # Methods
 
 ## Fitting FeatureBridge Adaptive Model
