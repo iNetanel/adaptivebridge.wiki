@@ -24,11 +24,9 @@
    - [Making Predictions](#making-predictions)
    - [Feature Importance](#feature-importance)
    - [Feature Sequence Dependencies](#feature-sequence-dependencies)
-6. [Customization](#customization)
-7. [Examples](#examples)
-8. [Contributing](#contributing)
-9. [License](#license)
-10. [Acknowledgments](#acknowledgments)
+   - [Benchmark](#benchmark)
+6. [Techniques and Algorithms](#techniques-and-algorithms)
+   - [Feature Importance](#feature-importance)
 
 # Introduction
 
