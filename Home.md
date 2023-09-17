@@ -22,9 +22,11 @@
 5. [Methods](#methods)
    - [Fitting the Model](#fitting-featurebridge-adaptive-model)
    - [Making Predictions](#making-predictions)
+   - [Complete and Bridge a DataFrame](#complete-and-bridge-a-dataFrame)
    - [Feature Importance](#feature-importance)
    - [Feature Sequence Dependencies](#feature-sequence-dependencies)
    - [Benchmark](#benchmark)
+Complete and Bridge a DataFrame
 6. [Techniques and Algorithms](#techniques-and-algorithms)
    - [Feature Importance](#feature-importance)
 
@@ -170,6 +172,13 @@ Once the model is fitted, you can make predictions using the `.predict` method. 
 # Make predictions
 predictions = feature_bridge.predict(x_df)
 ```
+
+## Complete and Bridge a DataFrame
+
+Although it's part of the prediction process method, you can choose only to predict missing values and features in a dataset and to have a completely new data frame (dataset) without missing values by using the `.df_bridge` method. Provide the feature data frame to complete (`x_df`) as a parameter.
+```python
+# Complete data frame (dataset)
+complete_x_df = feature_bridge.df_bridge(x_df)
 
 ## Feature Importance
 Feature importance can be assessed using the `feature_importance_score` method, which summarizes the feature importance scores.
