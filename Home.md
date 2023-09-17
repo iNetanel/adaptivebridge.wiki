@@ -20,30 +20,30 @@
 3. [Initialization](#initialization)
 4. [Parameters](#parameters)
 5. [Methods](#methods)
-   - [Fitting the Model](#fitting-the-model)
+   - [Fitting the Model](#fitting-featurebridge-adaptive-model)
    - [Making Predictions](#making-predictions)
    - [Feature Importance](#feature-importance)
-   - [Feature Selection](#feature-selection)
+   - [Feature Sequence Dependencies](#feature-sequence-dependencies)
 6. [Customization](#customization)
 7. [Examples](#examples)
 8. [Contributing](#contributing)
 9. [License](#license)
 10. [Acknowledgments](#acknowledgments)
 
-## Introduction
+# Introduction
 
 In the field of machine learning, feature selection is a critical step in building accurate and efficient models. FeatureBridge simplifies this process by offering a comprehensive toolkit for feature selection, feature importance evaluation, and model building. It helps users identify essential features, manage deviations in data distribution, and create predictive models while maintaining transparency and control over the feature selection process.
 
-## Installation
+# Installation
 
 You can install FeatureBridge via pip:
 
 ```bash
 pip install featurebridge
 ```
-## Initialization
+# Initialization
 
-### Model Initialization
+## Model Initialization
 
 To get started, you will need to make sure you initialize FeatureBridge's dependencies.
 ```python
@@ -64,7 +64,7 @@ At this moment, FeatureBridge intends to work with sklearn linear models (`sklea
 
 _If a custom model needs to be in use, please make sure it will be a linear regression type of model and the sklearn interface will be implemented (exp: `.fit`, `._conf`, `.predict`)
 
-### Initialize FeatureBridge
+## Initialize FeatureBridge
 
 To get started with FeatureBridge, you need to import the FeatureBridge class from featurebridge lib:
 ```python
@@ -92,7 +92,7 @@ feature_bridge = FeatureBridge(
 )
 ```
 
-## Parameters
+# Parameters
 
 #### `model`:
 The model parameter is according to what was previously mentioned: [Initialization](#initialization)
@@ -126,7 +126,7 @@ FeatureBridge allows for customization through the custom accuracy calculation l
 
 You can define a custom function to calculate prediction accuracy.
 Examples are: `mean_squared_error`, `r2_score`, and `mean_absolute_percentage_error` by sklearn.
-Please note, `mean_absolute_percentage_error` needs adjustments to be (1-mean_absolute_percentage_error), please use the custom to tune the sklearn method.
+Please note, `mean_absolute_percentage_error` and `mean_squared_error` need adjustments to be (1-mean_absolute_percentage_error), please use the custom to tune the sklearn method. We recommend to use `r2_score` or `None`.
 
 You can have any custom method.
 
@@ -232,6 +232,71 @@ The above example shows the features `crim` and `zn` are mandatory, this means t
 The example also shows that the feature `chas ` will be completed and predicted using one of the data distribution methods, this means the feature will be given a value (when missing) based on the data distribution, in the example case, it getting `0` because this feature is bool and the mean is below 0.5.
 The above example shows the rest of the features and their dependency structure and sequence, in general, it shows how each feature is dependent on other features. the list is short by the sequence. you can see that feature `rm` will be used for feature `zn` for the adaptive model and to be predicted. Feature `ptratio` will use more features, including `rm`, that is why it will be the second feature that will be predicted in case both features `rm` and `ptratio' are missing.
 
+## Model Benchmark
+Benchmark is a very important step for FeatureBridge.the method will allow you to check every aspect of FeatureBridge's structure, performance, and accuracy.
+
+here is some key information that the benchmark will provide:
+
+**Non-FeatureBridge Model Accuracy:**
+This shows the non-FeatureBridge model accuracy.
+```bash
+Non-FeatureBridge Model Accuracy: 0.8808579769328666`
+```
+
+**FeatureBridge Pyramid Accuracy:**
+This shows the accuracy when features are missing, one by one and accordingly to the dependency.
+```bash
+FeatureBridge Pyramid Accuracy:
+-- 0.8522360668910814 Accuracy -- when ['crim'] was missing
+-- 0.840728799573311 Accuracy -- when ['crim', 'zn'] was missing
+-- 0.8438389851603283 Accuracy -- when ['crim', 'zn', 'chas'] was missing
+-- 0.7984019354988106 Accuracy -- when ['crim', 'zn', 'chas', 'rm'] was missing
+-- 0.7663155541581351 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio'] was missing
+-- 0.7122044681450528 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox'] was missing
+-- 0.699574698659302 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b'] was missing
+-- 0.6453239701475657 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax'] was missing
+-- 0.6459538116331353 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax', 'age'] was missing
+-- 0.7176847838906694 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax', 'age', 'dis'] was missing
+-- 0.7208448622936061 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax', 'age', 'dis', 'indus'] was missing
+-- 0.6137469459180667 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax', 'age', 'dis', 'indus', 'lstat'] was missing
+-- 0.665067094620444 Accuracy -- when ['crim', 'zn', 'chas', 'rm', 'ptratio', 'nox', 'b', 'tax', 'age', 'dis', 'indus', 'lstat', 'rad'] was missing
+```
+
+****- A Data Distribution Plot for FeatureBridge Pyramid:****
+This shows the data plot when features are missing, by the Pyramid sequence.
+![1a3d16c0-b901-4ef0-859f-e332a1e82828](https://github.com/iNetanel/featurebridge/assets/69385881/10b716c9-9f4f-46ee-9998-2a7a3bd917fc)
+
+FeatureBridge Features Accuracy Impact:
+This shows the impact of each feature when it's missing
+![3cca6118-f9be-4312-9def-b248b0f9939d](https://github.com/iNetanel/featurebridge/assets/69385881/b568a867-adcf-488d-bedf-4f16dccdc2b4)
+
+**FeatureBridge Performance Matrix:**
+This shows the performance of FeatureBridge, the average accuracy for every number of features missing. This will include a plot that shows how the accuracy is dropping.
+
+```bash
+FeatureBridge performance matrix:
+This shows the performance of FeatureBridge, the average accuracy for every number of features missing.
+---
+Average FeatureBridge accuracy with 1 missing features: 0.845135522250052
+Average FeatureBridge accuracy with 2 missing features: 0.8371119809276981
+Average FeatureBridge accuracy with 3 missing features: 0.8284419704508165
+Average FeatureBridge accuracy with 4 missing features: 0.8189357820863832
+Average FeatureBridge accuracy with 5 missing features: 0.8084686792445318
+Average FeatureBridge accuracy with 6 missing features: 0.7969622137206069
+Average FeatureBridge accuracy with 7 missing features: 0.7843961511171201
+Average FeatureBridge accuracy with 8 missing features: 0.7708000830336739
+Average FeatureBridge accuracy with 9 missing features: 0.7562430900808489
+Average FeatureBridge accuracy with 10 missing features: 0.7408298248251479
+Average FeatureBridge accuracy with 11 missing features: 0.7246676865310517
+Average FeatureBridge accuracy with 12 missing features: 0.7077357069383757
+```
+![9ba30d77-8557-4cb0-91fe-7ad0a95be5ce](https://github.com/iNetanel/featurebridge/assets/69385881/ebcab62f-6de7-467b-8ae5-921312bca9b0)
+
+The performance of FeatureBridge should be according to the **FeatureBridge performance Matrix** ONLY.
+
+```python
+feature_bridge.benchmark(x_test_df, y_text_df)
+```
 
 # Techniques and Algorithms
 
