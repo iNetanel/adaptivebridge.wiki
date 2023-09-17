@@ -28,10 +28,12 @@
 6. [Techniques and Algorithms](#techniques-and-algorithms)
    - [Feature Importance](#feature-importance)
 
+---
 # Introduction
 
 In the field of machine learning, feature selection is a critical step in building accurate and efficient models. FeatureBridge simplifies this process by offering a comprehensive toolkit for feature selection, feature importance evaluation, and model building. It helps users identify essential features, manage deviations in data distribution, and create predictive models while maintaining transparency and control over the feature selection process.
 
+---
 # Installation
 
 You can install FeatureBridge via pip:
@@ -39,6 +41,8 @@ You can install FeatureBridge via pip:
 ```bash
 pip install featurebridge
 ```
+
+---
 # Initialization
 
 ## Model Initialization
@@ -90,6 +94,7 @@ feature_bridge = FeatureBridge(
 )
 ```
 
+---
 # Parameters
 
 #### `model`:
@@ -147,6 +152,7 @@ feature_bridge.fit(x_train, y_train)
 predictions = feature_bridge.predict(x_test)
 ```
 
+---
 # Methods
 
 ## Fitting FeatureBridge Adaptive Model
@@ -230,10 +236,14 @@ The above example shows the features `crim` and `zn` are mandatory, this means t
 The example also shows that the feature `chas ` will be completed and predicted using one of the data distribution methods, this means the feature will be given a value (when missing) based on the data distribution, in the example case, it getting `0` because this feature is bool and the mean is below 0.5.
 The above example shows the rest of the features and their dependency structure and sequence, in general, it shows how each feature is dependent on other features. the list is short by the sequence. you can see that feature `rm` will be used for feature `zn` for the adaptive model and to be predicted. Feature `ptratio` will use more features, including `rm`, that is why it will be the second feature that will be predicted in case both features `rm` and `ptratio' are missing.
 
-## Model Benchmark
+## Benchmark
 Benchmark is a very important step for FeatureBridge.the method will allow you to check every aspect of FeatureBridge's structure, performance, and accuracy.
 
-here is some key information that the benchmark will provide:
+```python
+feature_bridge.benchmark(x_test_df, y_text_df)
+```
+
+Here is some key information that the benchmark will provide:
 
 **Non-FeatureBridge Model Accuracy:**
 This shows the non-FeatureBridge model accuracy.
@@ -292,10 +302,7 @@ Average FeatureBridge accuracy with 12 missing features: 0.7077357069383757
 
 The performance of FeatureBridge should be according to the **FeatureBridge performance Matrix** ONLY.
 
-```python
-feature_bridge.benchmark(x_test_df, y_text_df)
-```
-
+---
 # Techniques and Algorithms
 
 ## Feature Importance
