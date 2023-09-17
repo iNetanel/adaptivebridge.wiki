@@ -195,7 +195,7 @@ Feature: lstat (12), Score: 6.63980
 ```
 
 The above example shows the feature's importance **not in** percentage but by absolute value,
-in our example, Feature rm (5) is providing an absolute value of 23.62 to the prediction target.
+in our example, Feature rm (5) is providing an absolute value of 23.94 to the prediction target.
 
 ## Feature Sequence Dependencies
 Feature Sequence Selection is a crucial aspect of FeatureBridge. It automatically identifies mandatory features, and methods to handle deviations in data distribution, and creates predictive models for features. The process involves the following steps:
