@@ -93,9 +93,14 @@ feature_bridge = FeatureBridge(
 
 ## Parameters
 
-### `model`
-the model parameter is according to what was previously mentioned: [Initialization](#initialization)
+#### `model`
+The model parameter is according to what was previously mentioned: [Initialization](#initialization)
 
+#### `correlation_threshold`
+The correlation_threshold parameter needs to be set by the user (`default=0.25`).
+the parameter set to FeatureBridge is the threshold for the decision in model selection. It means that a higher threshold means more features will not be use Data Distribution method when the Adaptive model is not able to predict, this will make more features mandatory.
+
+A lower threshold will impact the fit performance.
 
 # Methods
 
