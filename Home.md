@@ -3,7 +3,7 @@
 
 # Overview
 
-**FeatureBridge** is a Python library designed to facilitate feature selection and modelling for machine learning tasks. It provides a framework for selecting and managing features, aiming to improve the accuracy and interpretability of machine learning models.
+**FeatureBridge** is a Python library designed to facilitate feature selection and modelling for machine learning. It provides a framework for selecting and managing features when they are missing, aiming to provide the ability of an ML model that has been trained on a set of features to predict the target even with missing features.
 
 ![FeatureBridge Logo](https://camo.githubusercontent.com/336502adb3506d230c163ec7357e017a43c7bf12d44e2eb179d54d1f05240b95/687474703a2f2f696e6574616e656c2e636f6d2f77702d636f6e74656e742f75706c6f6164732f466561747572654272696467652d6c6f676f2d736d616c6c2e6a7067)
 
