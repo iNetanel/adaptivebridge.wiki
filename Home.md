@@ -26,7 +26,6 @@
    - [Feature Importance](#feature-importance)
    - [Feature Sequence Dependencies](#feature-sequence-dependencies)
    - [Benchmark](#benchmark)
-Complete and Bridge a DataFrame
 6. [Techniques and Algorithms](#techniques-and-algorithms)
    - [Feature Importance](#feature-importance)
 
