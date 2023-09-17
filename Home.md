@@ -272,10 +272,12 @@ FeatureBridge Pyramid Accuracy:
 
 ****- A Data Distribution Plot for FeatureBridge Pyramid:****
 This shows the data plot when features are missing, by the Pyramid sequence.
+
 ![1a3d16c0-b901-4ef0-859f-e332a1e82828](https://github.com/iNetanel/featurebridge/assets/69385881/10b716c9-9f4f-46ee-9998-2a7a3bd917fc)
 
 FeatureBridge Features Accuracy Impact:
-This shows the impact of each feature when it's missing
+This shows the impact of each feature when it's missing.
+
 ![3cca6118-f9be-4312-9def-b248b0f9939d](https://github.com/iNetanel/featurebridge/assets/69385881/b568a867-adcf-488d-bedf-4f16dccdc2b4)
 
 **FeatureBridge Performance Matrix:**
