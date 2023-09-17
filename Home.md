@@ -117,13 +117,15 @@ A lower `default_accuracy_selection` will lead to lower training time.
 
 #### `importance_threshold`:
 The importance_threshold is a parameter that needs to be set by the user (default=0.1).
-The parameter set the threshold to FeatureBridge for the feature sequence dependencies. It means that a higher `importance_threshold` will lead to more mandatory features. It will tell FeatureBridge that this feature is important enough and using the Data Distribution method is not satisfactory.
+The parameter sets the threshold to FeatureBridge for the feature sequence dependencies. It means that a higher `importance_threshold` will lead to more mandatory features. It will tell FeatureBridge that this feature is important enough and that using the Data Distribution method is not satisfactory.
 
 #### `accuracy_logic`:
 The accuracy_logic is a parameter that it's optional to be set by the user (default= None).
-FeatureBridge allows for customization through the custom accuracy calculation logic (`accuracy_logic`): You can define a custom function to calculate prediction accuracy.
-Examples are: `mean_squared_error`, `r2_score`, `mean_absolute_percentage_error` by sklearn.
-Please note, `mean_absolute_percentage_error` need adjustments to be (1-mean_absolute_percentage_error), please use the custom to tune the sklearn method.
+FeatureBridge allows for customization through the custom accuracy calculation logic (`accuracy_logic`), the accuracy logic method will affect many calculations and algorithms within FeatureBridge, from feature selection, to the accuracy of the Adaptive model by using the `benchmark` method.
+
+You can define a custom function to calculate prediction accuracy.
+Examples are: `mean_squared_error`, `r2_score`, and `mean_absolute_percentage_error` by sklearn.
+Please note, `mean_absolute_percentage_error` needs adjustments to be (1-mean_absolute_percentage_error), please use the custom to tune the sklearn method.
 
 You can have any custom method.
 
